@@ -41,7 +41,6 @@ int taysillaTaaksepain = 410; //0.5 volttia
 //tilat
 bool suuntaEteenpain = false;
 bool suuntaTaaksepain = false;
-bool seis = false;
 
 
 //Structure to receive data
@@ -114,6 +113,23 @@ void loop() {
   }
 */
 
+//Hiljennä vauhtia taaksepäin
+  if (myData.eteenpainKerta == 1 && suuntaTaaksepain == true) {
+     taaksepainUusi = taaksepainMuuttuva + muutosKerta;
+     if (taaksepainUusi > 400 && taaksepainUusi < 1840) {
+     dacOhjausarvo = taaksepainUusi;
+     dac.setVoltage(dacOhjausarvo, false);
+     Serial.println(taaksepainUusi);
+     Serial.println("Hidasta taaksepäin kerta");
+     taaksepainMuuttuva = taaksepainUusi;
+     suuntaTaaksepain = true;
+     suuntaEteenpain = false;
+     Serial.println(dacOhjausarvo);
+     }
+     myData.eteenpainKerta = 0;
+  }
+
+//Eteenpäin kerran
   if (myData.eteenpainKerta == 1) {
 	   eteenpainUusi = eteenpainMuuttuva  + muutosKerta;
      if (eteenpainUusi > 1840 && eteenpainUusi < 3264) {
@@ -126,7 +142,6 @@ void loop() {
      eteenpainMuuttuva  = eteenpainUusi;
      suuntaEteenpain = true;
      suuntaTaaksepain = false;
-     seis = false;
      myData.eteenpainKerta = 0;
      Serial.println(dacOhjausarvo);
      }
@@ -142,7 +157,6 @@ void loop() {
      Serial.println("Eteenpäin täysillä");
      suuntaEteenpain = true;
      suuntaTaaksepain = false;
-     seis = false;
      myData.eteenpainJatkuvaPainettu = 0;
      Serial.println(dacOhjausarvo);
 	}
@@ -158,7 +172,6 @@ void loop() {
      Serial.println("Seis");
      suuntaEteenpain = false;
      suuntaTaaksepain = false;
-     seis = true;
      myData.eteenpainJatkuvaVapautettu = 0;
      Serial.println(dacOhjausarvo);
 	}
@@ -175,7 +188,6 @@ void loop() {
      Serial.println("Hidasta kerta");
      eteenpainMuuttuva  = eteenpainUusi;
      suuntaTaaksepain = false;
-     seis = false;
      suuntaEteenpain = true;
      Serial.println(dacOhjausarvo);
      }
@@ -194,7 +206,6 @@ void loop() {
      Serial.println("Taaksepäin kerta");
      taaksepainMuuttuva = taaksepainUusi;
      suuntaTaaksepain = true;
-     seis = false;
      suuntaEteenpain = false;
      myData.taaksepainKerta = 0;
      Serial.println(dacOhjausarvo);
@@ -210,7 +221,6 @@ void loop() {
 	   //pysaytaKone = 1840;
      Serial.println("Taaksepäin jatkuva painettu");
      suuntaTaaksepain = true;
-     seis = false;
      suuntaEteenpain = false;
      myData.taaksepainJatkuvaPainettu = 0;
      Serial.println(dacOhjausarvo);
@@ -226,7 +236,6 @@ void loop() {
 	   //pysaytaKone = 1840;
      Serial.println("Seis");
      suuntaTaaksepain = false;
-     seis = true;
      suuntaEteenpain = false;
      myData.taaksepainJatkuvaVapautettu = 0;
      Serial.println(dacOhjausarvo);
@@ -240,7 +249,6 @@ void loop() {
      myData.seis = 0;
      Serial.println("Kone pysäytetty");
      Serial.println(dacOhjausarvo);
-     seis = true;
      suuntaEteenpain = false;
      suuntaTaaksepain = false;
 	}
