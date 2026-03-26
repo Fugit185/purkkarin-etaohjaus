@@ -92,11 +92,11 @@ esp_now_peer_info_t peerInfo;
 // callback when data is sent
 
 
-void OnDataSent(const wifi_tx_info_t *info, esp_now_send_status_t status) {
+void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
   char macStr[18];
   snprintf(macStr, sizeof(macStr), "%02X:%02X:%02X:%02X:%02X:%02X",
-           info->des_addr[0], info->des_addr[1], info->des_addr[2],
-           info->des_addr[3], info->des_addr[4], info->des_addr[5]);
+           mac_addr[0], mac_addr[1], mac_addr[2],
+           mac_addr[3], mac_addr[4], mac_addr[5]);
 
   Serial.print("Lähetysosoite: ");
   Serial.print(macStr);
@@ -209,7 +209,7 @@ void loop() {
     buttonPacket.taaksepainJatkuvaPainettu = 0;
     buttonPacket.taaksepainJatkuvaVapautettu = 0;
 
-    esp_err_t result = esp_now_send(0, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
+    esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
     kerranPainettu_1 = false;
 
     if (result == ESP_OK) {
@@ -233,7 +233,7 @@ void loop() {
 
     pitkaPainallusPainettu_1 = true;
 
-    esp_err_t result = esp_now_send(0, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
+    esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
     pohjassaVielakin_1 = true;
 
     if (result == ESP_OK) {
@@ -260,8 +260,8 @@ void loop() {
 
     pitkaPainallusPainettu_1  = false;
 
-    esp_err_t result = esp_now_send(0, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
-    pohjassaVielakin_1 = true;
+    esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
+    pohjassaVielakin_1 = false;
 
     if (result == ESP_OK) {
        Serial.println("Sent with success");
@@ -320,7 +320,7 @@ void loop() {
     buttonPacket.taaksepainJatkuvaPainettu = 0;
     buttonPacket.taaksepainJatkuvaVapautettu = 0;
 
-    esp_err_t result = esp_now_send(0, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
+    esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
     kerranPainettu_2 = false;
   
     if (result == ESP_OK) {
@@ -393,7 +393,7 @@ void loop() {
     buttonPacket.taaksepainJatkuvaPainettu = 0;
     buttonPacket.taaksepainJatkuvaVapautettu = 0;
     
-    esp_err_t result = esp_now_send(0, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
+    esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
     kerranPainettu_3 = false;
 
     if (result == ESP_OK) {
@@ -417,7 +417,7 @@ void loop() {
     buttonPacket.taaksepainJatkuvaPainettu = 1;
     buttonPacket.taaksepainJatkuvaVapautettu = 0;
 
-    esp_err_t result = esp_now_send(0, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
+    esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
     pohjassaVielakin_3 = true;
     pitkaPainallusPainettu_3 = true;
   
@@ -445,8 +445,8 @@ void loop() {
 
     pitkaPainallusPainettu_3 = false;
 
-    esp_err_t result = esp_now_send(0, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
-    pohjassaVielakin_1 = true;
+    esp_err_t result = esp_now_send(broadcastAddress1, (uint8_t *) &buttonPacket, sizeof(koonti_paketti));
+    pohjassaVielakin_3 = false;
 
     if (result == ESP_OK) {
        Serial.println("Sent with success");

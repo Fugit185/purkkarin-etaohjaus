@@ -120,7 +120,7 @@ void loop() {
      dacOhjausarvo = eteenpainUusi;
 	   dac.setVoltage(dacOhjausarvo, false);
      Serial.println(eteenpainUusi);
-	   taaksepainMuuttuva = taaksepainKerta;
+	   taaksepainMuuttuva = taaksepainPerus;
 	   //pysaytaKone = 1840;
      Serial.println("Eteenpäin kerta");
      eteenpainMuuttuva  = eteenpainUusi;
@@ -137,7 +137,7 @@ void loop() {
      dacOhjausarvo = eteenpainUusi;
 	   dac.setVoltage(dacOhjausarvo, false);
 	   Serial.println(eteenpainUusi);
-     taaksepainMuuttuva = taaksepainKerta;
+     taaksepainMuuttuva = taaksepainPerus;
 	   //pysaytaKone = 1840;
      Serial.println("Eteenpäin täysillä");
      suuntaEteenpain = true;
@@ -153,7 +153,7 @@ void loop() {
 	   dac.setVoltage(dacOhjausarvo, false);
 	   Serial.println(eteenpainUusi);
      eteenpainMuuttuva  = eteenpainPerus;
-     taaksepainMuuttuva = taaksepainKerta;
+     taaksepainMuuttuva = taaksepainPerus;
 	   //pysaytaKone = 1840;
      Serial.println("Seis");
      suuntaEteenpain = false;
@@ -177,9 +177,9 @@ void loop() {
      suuntaTaaksepain = false;
      seis = false;
      suuntaEteenpain = true;
-     myData.taaksepainKerta = 0;
      Serial.println(dacOhjausarvo);
      }
+     myData.taaksepainKerta = 0;
 	}
 
 //Peruuta kerran
@@ -221,7 +221,7 @@ void loop() {
      dacOhjausarvo = taaksepainUusi;
 	   dac.setVoltage(dacOhjausarvo, false);
      Serial.println(taaksepainUusi);
-     taaksepainMuuttuva = taaksepainKerta;
+     taaksepainMuuttuva = taaksepainPerus;
      eteenpainMuuttuva  = eteenpainPerus;
 	   //pysaytaKone = 1840;
      Serial.println("Seis");
@@ -236,7 +236,7 @@ void loop() {
      dacOhjausarvo = pysaytaKone;
 	   dac.setVoltage(dacOhjausarvo, true);
 	   eteenpainMuuttuva  = eteenpainPerus;
-	   taaksepainMuuttuva = taaksepainKerta;
+	   taaksepainMuuttuva = taaksepainPerus;
      myData.seis = 0;
      Serial.println("Kone pysäytetty");
      Serial.println(dacOhjausarvo);
